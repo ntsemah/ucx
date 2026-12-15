@@ -99,8 +99,8 @@ void ucs_snprintf_zero(char *buf, size_t size, const char *fmt, ...)
 void ucs_strncpy_zero(char *dest, const char *src, size_t max)
 {
     if (max) {
-        strncpy(dest, src, max);
-        dest[max] = '\0';
+        strncpy(dest, src, max - 1);
+        dest[max - 1] = '\0';
     }
 }
 
