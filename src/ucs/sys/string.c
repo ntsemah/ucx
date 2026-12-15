@@ -99,8 +99,8 @@ void ucs_snprintf_zero(char *buf, size_t size, const char *fmt, ...)
 void ucs_strncpy_zero(char *dest, const char *src, size_t max)
 {
     if (max) {
-        strncpy(dest, src, max - 1);
-        dest[max - 1] = '\0';
+        strncpy(dest, src, max);
+        dest[max] = '\0';
     }
 }
 
@@ -264,14 +264,12 @@ char *ucs_strtrim(char *str)
         ++start;
     }
 
-    if (*start) {
-        /* write '\0' after the last non-space character */
-        end = start + strlen(start) - 1;
-        while (isspace(*end)) {
-            --end;
-        }
-        *(end + 1) = '\0';
+    /* write '\0' after the last non-space character */
+    end = start + strlen(start) - 1;
+    while (isspace(*end)) {
+        --end;
     }
+    *(end + 1) = '\0';
 
     return start;
 }
@@ -469,11 +467,6 @@ char* ucs_string_split(char *str, const char *delim, int count, ...)
 ucs_status_t ucs_string_alloc_path_buffer(char **buffer_p, const char *name)
 {
     char *temp_buffer = ucs_malloc(PATH_MAX, name);
-
-    if (temp_buffer == NULL) {
-        ucs_error("failed to allocate memory for %s", name);
-        return UCS_ERR_NO_MEMORY;
-    }
 
     *buffer_p = temp_buffer;
     return UCS_OK;
