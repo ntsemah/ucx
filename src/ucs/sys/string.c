@@ -466,7 +466,7 @@ char* ucs_string_split(char *str, const char *delim, int count, ...)
 
 ucs_status_t ucs_string_alloc_path_buffer(char **buffer_p, const char *name)
 {
-    char *temp_buffer = ucs_malloc(PATH_MAX, name);
+    char *temp_buffer = ucs_calloc(1, PATH_MAX, name);
 
     *buffer_p = temp_buffer;
     return UCS_OK;
