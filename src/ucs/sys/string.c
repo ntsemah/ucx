@@ -264,14 +264,12 @@ char *ucs_strtrim(char *str)
         ++start;
     }
 
-    if (*start) {
-        /* write '\0' after the last non-space character */
-        end = start + strlen(start) - 1;
-        while (isspace(*end)) {
-            --end;
-        }
-        *(end + 1) = '\0';
+    /* write '\0' after the last non-space character */
+    end = start + strlen(start) - 1;
+    while (isspace(*end)) {
+        --end;
     }
+    *(end + 1) = '\0';
 
     return start;
 }
@@ -468,7 +466,7 @@ char* ucs_string_split(char *str, const char *delim, int count, ...)
 
 ucs_status_t ucs_string_alloc_path_buffer(char **buffer_p, const char *name)
 {
-    char *temp_buffer = ucs_malloc(PATH_MAX, name);
+    char *temp_buffer = ucs_calloc(1, PATH_MAX, name);
 
     if (temp_buffer == NULL) {
         ucs_error("failed to allocate memory for %s", name);
